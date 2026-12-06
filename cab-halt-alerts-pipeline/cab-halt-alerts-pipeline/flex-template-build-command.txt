@@ -1,0 +1,9 @@
+-- To build codebase image
+gcloud builds submit --tag gcr.io/project-afcbba29-4ec9-4335-86b/cab-idle:latest .
+
+-- To build Flex Template
+gcloud dataflow flex-template build \
+  gs://gds_test_ajay/templates/cab-idle.json \
+  --image=gcr.io/project-afcbba29-4ec9-4335-86b/cab-idle:latest \
+  --sdk-language=PYTHON \
+  --metadata-file=metadata.json
